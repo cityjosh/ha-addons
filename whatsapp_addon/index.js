@@ -88,7 +88,7 @@ const onPresenceUpdate = (presence, key) => {
 
 const onLogout = async (key) => {
   logger.info(`Client ${key} was logged out. Restarting...`);
-  fs.rm(`/data/${key}`, { recursive: true });
+  fs.rmSync(`/data/${key}`, { recursive: true, force: true });
 
   init(key);
 };
@@ -106,7 +106,7 @@ const init = (key) => {
   );
 };
 
-fs.readFile("data/options.json", function (error, content) {
+fs.readFile("/data/options.json", function (error, content) {
   var options = JSON.parse(content);
 
   options.clients.forEach((key) => {

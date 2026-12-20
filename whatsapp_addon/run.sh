@@ -1,10 +1,7 @@
-#!/usr/bin/with-contenv bashio
-set +u
+#!/bin/sh
 
-sed -i "s/{{HOSTNAME}}/$HOSTNAME/g" custom_component/whatsapp.py
+set -e
 
-mkdir -p config/custom_components/whatsapp
-cp --recursive /custom_component/* config/custom_components/whatsapp/
-bashio::log.info "Installed custom component."
+echo "Starte lokale WhatsApp AddOn"
 
-node index
+exec node /app/index.js

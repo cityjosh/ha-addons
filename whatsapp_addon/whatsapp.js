@@ -1,11 +1,11 @@
 const EventEmitter = require("eventemitter2");
 
-const makeWASocket = require("./Baileys").default;
+const makeWASocket = require("@whiskeysockets/baileys").default;
 const {
   DisconnectReason,
   useMultiFileAuthState,
   fetchLatestBaileysVersion,
-} = require("./Baileys");
+} = require("@whiskeysockets/baileys");
 
 const MessageType = {
   text: "conversation",
@@ -216,7 +216,7 @@ class WhatsappClient extends EventEmitter {
       try {
         return await this.#conn.sendMessage(id, msg, options);
       } catch (err) {
-        throw new WhatsappError(err.output.payload.statusCode);
+        console.error("ECHTER FEHLER:", err); throw new WhatsappError(err?.output?.payload?.statusCode || 500);
       }
     }
 

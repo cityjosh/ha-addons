@@ -1,13 +1,15 @@
-ARG BUILD_FROM
-FROM ${BUILD_FROM}
 
-RUN apk add --no-cache git npm
+FROM node:20-alpine
+RUN apk add --no-cache git python3 make g++
 
-COPY . /
-RUN chmod a+x /run.sh
-RUN chmod a+x /finish.sh
+WORKDIR /app
+COPY package*.json ./
 
-RUN cd /Baileys && npm i -f && cd .. && npm install -f
+RUN npm install --omit=dev && npm install @whiskeysockets/baileys@latest
+COPY . .
+
+
+RUN chmod a+x /app/run.sh
 
 EXPOSE 3000
-CMD [ "/run.sh" ]
+CMD [ "/app/run.sh" ]

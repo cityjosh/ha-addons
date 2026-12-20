@@ -1,8 +1,7 @@
-name: Whatsapp
-version: "1.5.0"
-slug: whatsapp_addon
-description: Whatsapp addon for send message from Home Assistant
-url: "https://github.com/giuseppecastaldo/ha-addons/tree/main/whatsapp_addon"
+name: "whatsapp local"
+version: "1.0.0"
+slug: "whatsapp_local"
+description: "Whatsapp addon for send message from Home Assistant, mit angepasster index.js"
 homeassistant_api: true
 hassio_api: true
 arch:
@@ -13,10 +12,12 @@ arch:
   - i386
 init: false
 map:
-  - config:rw
+  - addon_config:rw
 options:
   clients:
     - default
 schema:
   clients:
     - str
+ports:
+  3000/tcp: 3000
